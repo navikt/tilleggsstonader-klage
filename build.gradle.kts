@@ -6,11 +6,11 @@ val tomcatVersion = "11.0.22"
 val familieProsesseringVersion = "2.20261102130905_6ecb98d"
 val tilleggsstønaderLibsVersion = "2026.08.12-21.36.b496b5f97061"
 val tilleggsstønaderKontrakterVersion = "2026.10.22-09.39.7898ab13ce6a"
-val tokenSupportVersion = "7.0.1"
+val tokenSupportVersion = "7.1.0"
 val wiremockVersion = "3.13.2"
 val mockkVersion = "1.14.12"
 val testcontainerVersion = "1.21.4"
-val springDocVersion = "3.2.0"
+val springDocVersion = "3.2.1"
 
 group = "no.nav.tilleggsstonader.klage"
 version = "1.0.0"
@@ -21,11 +21,11 @@ plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.spring") version "2.4.21"
 
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("io.github.ben-manes.versions") version "0.67.0"
     id("se.patrikerdes.use-latest-versions") version "0.2.19"
 
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
