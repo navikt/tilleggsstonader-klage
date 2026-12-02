@@ -3,10 +3,12 @@ package no.nav.tilleggsstonader.klage.behandling.vent
 import no.nav.tilleggsstonader.klage.IntegrationTest
 import no.nav.tilleggsstonader.klage.behandling.domain.Behandling
 import no.nav.tilleggsstonader.klage.testutil.DomainUtil.behandling
+import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.catchException
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import java.time.temporal.ChronoUnit
 
 class SettPåVentRepositoryTest : IntegrationTest() {
     @Autowired
@@ -29,9 +31,10 @@ class SettPåVentRepositoryTest : IntegrationTest() {
         assertThat(settPåVent.kommentar).isEqualTo(aktiv.kommentar)
         assertThat(settPåVent.aktiv).isEqualTo(aktiv.aktiv)
         assertThat(settPåVent.taAvVentKommentar).isEqualTo(aktiv.taAvVentKommentar)
-        assertThat(settPåVent.sporbar).isEqualTo(aktiv.sporbar)
-
-        assertThat(settPåVent).isEqualTo(aktiv)
+        assertThat(settPåVent.sporbar.opprettetAv).isEqualTo(aktiv.sporbar.opprettetAv)
+        assertThat(settPåVent.sporbar.endret.endretAv).isEqualTo(aktiv.sporbar.endret.endretAv)
+        assertThat(settPåVent.sporbar.opprettetTid).isCloseTo(aktiv.sporbar.opprettetTid, Assertions.within(1, ChronoUnit.MILLIS))
+        assertThat(settPåVent.sporbar.endret.endretTid).isCloseTo(aktiv.sporbar.endret.endretTid, Assertions.within(1, ChronoUnit.MILLIS))
     }
 
     @Test

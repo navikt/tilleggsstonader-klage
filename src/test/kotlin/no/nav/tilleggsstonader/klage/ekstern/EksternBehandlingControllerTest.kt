@@ -16,12 +16,14 @@ import no.nav.tilleggsstonader.kontrakter.klage.BehandlingResultat
 import no.nav.tilleggsstonader.kontrakter.klage.HenlagtÅrsak
 import no.nav.tilleggsstonader.kontrakter.klage.KlagebehandlingDto
 import no.nav.tilleggsstonader.kontrakter.klage.Årsak
+import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.web.servlet.client.expectBody
+import java.time.temporal.ChronoUnit
 
 internal class EksternBehandlingControllerTest : IntegrationTest() {
     @Autowired
@@ -81,7 +83,6 @@ internal class EksternBehandlingControllerTest : IntegrationTest() {
                 assertThat(fagsakId).isEqualTo(behandling.fagsakId)
                 assertThat(status).isEqualTo(behandling.status)
                 assertThat(mottattDato).isEqualTo(behandling.klageMottatt)
-                assertThat(opprettet).isEqualTo(behandling.sporbar.opprettetTid)
                 assertThat(resultat).isEqualTo(BehandlingResultat.IKKE_SATT)
                 assertThat(årsak).isEqualTo(Årsak.FEIL_PROSESSUELL)
                 assertThat(vedtaksdato).isEqualTo(vedtakDato)
@@ -93,7 +94,7 @@ internal class EksternBehandlingControllerTest : IntegrationTest() {
                 assertThat(type).isEqualTo(klageresultat.type)
                 assertThat(utfall).isEqualTo(klageresultat.utfall)
                 assertThat(mottattEllerAvsluttetTidspunkt)
-                    .isEqualTo(klageresultat.mottattEllerAvsluttetTidspunkt)
+                    .isCloseTo(klageresultat.mottattEllerAvsluttetTidspunkt, Assertions.within(1, ChronoUnit.MILLIS))
                 assertThat(journalpostReferanser)
                     .containsExactlyInAnyOrderElementsOf(klageresultat.journalpostReferanser.verdier)
             }

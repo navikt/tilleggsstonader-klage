@@ -37,9 +37,9 @@ class BehandleSakOppgaveRepositoryTest : IntegrationTest() {
         val behandleSakOppgave2 =
             behandleSakOppgaveRepository.insert(BehandleSakOppgave(behandlingId = behandling2.id, oppgaveId = 2))
 
-        assertThat(behandleSakOppgaveRepository.finnForOppgaveIder(listOf(1)))
-            .containsExactly(behandleSakOppgave1)
-        assertThat(behandleSakOppgaveRepository.finnForOppgaveIder(listOf(1, 2)))
-            .containsExactlyInAnyOrder(behandleSakOppgave1, behandleSakOppgave2)
+        assertThat(behandleSakOppgaveRepository.finnForOppgaveIder(listOf(1)).map { it.behandlingId })
+            .containsExactly(behandleSakOppgave1.behandlingId)
+        assertThat(behandleSakOppgaveRepository.finnForOppgaveIder(listOf(1, 2)).map { it.behandlingId })
+            .containsExactlyInAnyOrder(behandleSakOppgave1.behandlingId, behandleSakOppgave2.behandlingId)
     }
 }

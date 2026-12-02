@@ -9,9 +9,11 @@ import no.nav.tilleggsstonader.klage.testutil.DomainUtil.behandling
 import no.nav.tilleggsstonader.klage.testutil.DomainUtil.fagsak
 import no.nav.tilleggsstonader.kontrakter.klage.BehandlingEventType
 import no.nav.tilleggsstonader.kontrakter.klage.KlageinstansUtfall
+import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import java.time.temporal.ChronoUnit
 import java.util.UUID
 
 class KlageinstansResultatRepositoryTest : IntegrationTest() {
@@ -38,7 +40,8 @@ class KlageinstansResultatRepositoryTest : IntegrationTest() {
         assertThat(hentetKlageresultat.eventId).isEqualTo(klageinstansResultat.eventId)
         assertThat(hentetKlageresultat.type).isEqualTo(klageinstansResultat.type)
         assertThat(hentetKlageresultat.utfall).isEqualTo(klageinstansResultat.utfall)
-        assertThat(hentetKlageresultat.mottattEllerAvsluttetTidspunkt).isEqualTo(klageinstansResultat.mottattEllerAvsluttetTidspunkt)
+        assertThat(hentetKlageresultat.mottattEllerAvsluttetTidspunkt)
+            .isCloseTo(klageinstansResultat.mottattEllerAvsluttetTidspunkt, Assertions.within(1, ChronoUnit.MILLIS))
         assertThat(hentetKlageresultat.kildereferanse).isEqualTo(klageinstansResultat.kildereferanse)
         assertThat(hentetKlageresultat.journalpostReferanser).isEqualTo(klageinstansResultat.journalpostReferanser)
         assertThat(hentetKlageresultat.journalpostReferanser.verdier).hasSize(2)

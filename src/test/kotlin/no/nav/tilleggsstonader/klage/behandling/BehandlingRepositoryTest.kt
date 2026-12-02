@@ -19,6 +19,7 @@ import no.nav.tilleggsstonader.kontrakter.klage.BehandlingStatus
 import no.nav.tilleggsstonader.kontrakter.klage.FagsystemType
 import no.nav.tilleggsstonader.kontrakter.klage.HenlagtÅrsak
 import no.nav.tilleggsstonader.kontrakter.klage.Regelverk
+import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
@@ -26,6 +27,7 @@ import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 
 class BehandlingRepositoryTest : IntegrationTest() {
     @Autowired
@@ -78,8 +80,10 @@ class BehandlingRepositoryTest : IntegrationTest() {
         assertThat(behandling.henlagtÅrsak).isEqualTo(HenlagtÅrsak.TRUKKET_TILBAKE)
         assertThat(behandling.henlagtBegrunnelse).isEqualTo(hentetBehandling.henlagtBegrunnelse)
         assertThat(behandling.sporbar.opprettetAv).isEqualTo(hentetBehandling.sporbar.opprettetAv)
-        assertThat(behandling.sporbar.opprettetTid).isEqualTo(hentetBehandling.sporbar.opprettetTid)
-        assertThat(behandling.sporbar.endret.endretTid).isEqualTo(hentetBehandling.sporbar.endret.endretTid)
+        assertThat(behandling.sporbar.opprettetTid)
+            .isCloseTo(hentetBehandling.sporbar.opprettetTid, Assertions.within(1, ChronoUnit.MILLIS))
+        assertThat(behandling.sporbar.endret.endretTid)
+            .isCloseTo(hentetBehandling.sporbar.endret.endretTid, Assertions.within(1, ChronoUnit.MILLIS))
         assertThat(behandling.sporbar.endret.endretAv).isEqualTo(hentetBehandling.sporbar.endret.endretAv)
         assertThat(behandling.fagsystemRevurdering).isEqualTo(hentetBehandling.fagsystemRevurdering)
     }

@@ -4,7 +4,6 @@ import no.nav.tilleggsstonader.klage.infrastruktur.sikkerhet.SikkerhetContext
 import org.springframework.data.annotation.LastModifiedBy
 import org.springframework.data.relational.core.mapping.Embedded
 import java.time.LocalDateTime
-import java.time.temporal.ChronoUnit
 
 data class Sporbar(
     val opprettetAv: String = SikkerhetContext.hentSaksbehandler(),
@@ -20,5 +19,5 @@ data class Endret(
 )
 
 object SporbarUtils {
-    fun now(): LocalDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.MILLIS)
+    fun now(): LocalDateTime = LocalDateTime.now()
 }
