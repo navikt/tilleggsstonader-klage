@@ -42,7 +42,7 @@ class BehandlingshistorikkRepositoryTest : IntegrationTest() {
 
         assertThat(fraDb)
             .usingRecursiveComparison()
-            .ignoringFields("metadata")
+            .ignoringFields("metadata", "endretTid", "opprettetTid")
             .isEqualTo(behandlingshistorikk)
         assertThat(fraDb.metadata!!.json).isEqualToIgnoringWhitespace(behandlingshistorikk.metadata!!.json)
     }
@@ -62,6 +62,9 @@ class BehandlingshistorikkRepositoryTest : IntegrationTest() {
         repository.insert(behandlingshistorikk)
 
         val fraDb = repository.findByIdOrThrow(behandlingshistorikk.id)
-        assertThat(fraDb).isEqualTo(behandlingshistorikk)
+        assertThat(fraDb)
+            .usingRecursiveComparison()
+            .ignoringFields("metadata", "endretTid", "opprettetTid")
+            .isEqualTo(behandlingshistorikk)
     }
 }

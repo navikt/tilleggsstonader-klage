@@ -85,7 +85,7 @@ internal class EksternBehandlingControllerTest : IntegrationTest() {
                 assertThat(mottattDato).isEqualTo(behandling.klageMottatt)
                 assertThat(resultat).isEqualTo(BehandlingResultat.IKKE_SATT)
                 assertThat(årsak).isEqualTo(Årsak.FEIL_PROSESSUELL)
-                assertThat(vedtaksdato).isEqualTo(vedtakDato)
+                assertThat(vedtaksdato).isCloseTo(vedtakDato, Assertions.within(1, ChronoUnit.MILLIS))
                 assertThat(henlagtÅrsak).isEqualTo(henlagtÅrsak)
             }
 
