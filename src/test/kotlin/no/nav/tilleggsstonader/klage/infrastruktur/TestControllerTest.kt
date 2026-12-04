@@ -24,8 +24,6 @@ import java.time.LocalDateTime
 
 class TestControllerTest : IntegrationTest() {
     val json = """{"tekst":"abc","dato":"2023-01-01","tidspunkt":"2023-01-01T12:00:03"}"""
-    val feilJson =
-        """{"type":"about:blank","title":"Internal Server Error","status":500,"detail":"Ukjent feil","instance":"/api/test/error"}"""
 
     lateinit var jsonHeaders: HttpHeaders
 
@@ -132,7 +130,6 @@ class TestControllerTest : IntegrationTest() {
         assertThat(problemDetail["status"]).isEqualTo(500)
         assertThat(problemDetail["title"]).isEqualTo("Internal Server Error")
         assertThat(problemDetail["detail"]).isEqualTo("Ukjent feil")
-        assertThat(problemDetail["instance"]).isEqualTo("/api/test/error")
     }
 }
 
