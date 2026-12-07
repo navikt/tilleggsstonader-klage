@@ -6,7 +6,6 @@ import no.nav.tilleggsstonader.klage.fullmakt.domain.Fullmektig
 import no.nav.tilleggsstonader.klage.testutil.FullmektigStubs
 import no.nav.tilleggsstonader.kontrakter.fullmakt.FullmektigDto
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class FullmaktServiceTest {
@@ -14,50 +13,34 @@ class FullmaktServiceTest {
     private val serviceUnderTest = FullmaktService(fullmaktClient = mockFullmaktClient)
 
     @Test
-    fun `hentFullmektige skal filtere bort inaktive fullmakter`() {
-        mockFullmektigeRespons(listOf(FullmektigStubs.ikkeGyldigEnda, FullmektigStubs.utgått))
+    fun `returnerer tom liste når personen ikke har aktive fullmaktsforhold`() {
+        mockFullmektigeRespons(fullmakter = emptyList())
 
-        val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
+        val resultat = serviceUnderTest.hentFullmektige(fullmaktsgiversIdent = dummyIdent)
 
         assertThat(resultat).isEmpty()
     }
 
     @Test
     fun `hentFullmektige tar bare med fullmakter med Tilleggsstønad-tema`() {
-        mockFullmektigeRespons(listOf(FullmektigStubs.ikkeRelevantTema, FullmektigStubs.medFlereTemaer))
+        mockFullmektigeRespons(fullmakter = listOf(FullmektigStubs.ikkeRelevantTema, FullmektigStubs.medFlereTemaer))
 
-        val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
+        val resultat = serviceUnderTest.hentFullmektige(fullmaktsgiversIdent = dummyIdent)
 
-        assertThat(resultat.size).isEqualTo(1)
         val fullmektig = FullmektigStubs.medFlereTemaer
-        assertEquals(
+        assertThat(resultat).containsExactly(
             Fullmektig(
                 ident = fullmektig.fullmektigIdent,
-                gyldigFraOgMed = fullmektig.gyldigFraOgMed,
-                gyldigTilOgMed = fullmektig.gyldigTilOgMed,
                 temaer = fullmektig.temaer,
             ),
-            resultat.first(),
         )
     }
 
     @Test
-    fun `hentFullmektige inkluderer fullmakter med ubegrenset gyldighetsperiode`() {
-        mockFullmektigeRespons(listOf(FullmektigStubs.gyldigPåUbestemtTid))
+    fun `filtrerer bort fullmaktsforhold uten lesetemaer`() {
+        mockFullmektigeRespons(fullmakter = listOf(FullmektigStubs.gyldig.copy(temaer = emptyList())))
 
-        val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
-
-        assertThat(resultat.size).isEqualTo(1)
-        val fullmektig = FullmektigStubs.gyldigPåUbestemtTid
-        assertEquals(
-            Fullmektig(
-                ident = fullmektig.fullmektigIdent,
-                gyldigFraOgMed = fullmektig.gyldigFraOgMed,
-                gyldigTilOgMed = null,
-                temaer = fullmektig.temaer,
-            ),
-            resultat.first(),
-        )
+        assertThat(serviceUnderTest.hentFullmektige(fullmaktsgiversIdent = dummyIdent)).isEmpty()
     }
 
     private fun mockFullmektigeRespons(fullmakter: List<FullmektigDto>) {
