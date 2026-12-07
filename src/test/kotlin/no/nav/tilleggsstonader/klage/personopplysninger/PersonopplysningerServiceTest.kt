@@ -81,8 +81,6 @@ internal class PersonopplysningerServiceTest {
             listOf(
                 Fullmektig(
                     ident = fullmektig.fullmektigIdent,
-                    gyldigFraOgMed = fullmektig.gyldigFraOgMed,
-                    gyldigTilOgMed = fullmektig.gyldigTilOgMed,
                     temaer = fullmektig.temaer,
                 ),
             )
