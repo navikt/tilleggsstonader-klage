@@ -5,6 +5,7 @@ import io.mockk.mockk
 import no.nav.tilleggsstonader.klage.behandling.BehandlingService
 import no.nav.tilleggsstonader.klage.fagsak.FagsakService
 import no.nav.tilleggsstonader.klage.fullmakt.FullmaktService
+import no.nav.tilleggsstonader.klage.fullmakt.domain.Fullmektig
 import no.nav.tilleggsstonader.klage.integrasjoner.TilleggsstonaderSakClient
 import no.nav.tilleggsstonader.klage.personopplysninger.dto.Adressebeskyttelse
 import no.nav.tilleggsstonader.klage.personopplysninger.dto.Folkeregisterpersonstatus
@@ -75,7 +76,16 @@ internal class PersonopplysningerServiceTest {
 
     @Test
     fun `har fullmektig hvis det finnes gyldige fullmakter`() {
-        every { fullmaktService.hentFullmektige(any()) } returns listOf(FullmektigStubs.gyldig)
+        val fullmektig = FullmektigStubs.gyldig
+        every { fullmaktService.hentFullmektige(any()) } returns
+            listOf(
+                Fullmektig(
+                    ident = fullmektig.fullmektigIdent,
+                    gyldigFraOgMed = fullmektig.gyldigFraOgMed,
+                    gyldigTilOgMed = fullmektig.gyldigTilOgMed,
+                    temaer = fullmektig.temaer,
+                ),
+            )
         assertThat(personopplysningerService.hentPersonopplysninger(behandling.id).harFullmektig).isTrue
     }
 

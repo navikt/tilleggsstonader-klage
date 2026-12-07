@@ -2,6 +2,7 @@ package no.nav.tilleggsstonader.klage.fullmakt
 
 import io.mockk.every
 import io.mockk.mockk
+import no.nav.tilleggsstonader.klage.fullmakt.domain.Fullmektig
 import no.nav.tilleggsstonader.klage.testutil.FullmektigStubs
 import no.nav.tilleggsstonader.kontrakter.fullmakt.FullmektigDto
 import org.assertj.core.api.Assertions.assertThat
@@ -10,7 +11,7 @@ import org.junit.jupiter.api.Test
 
 class FullmaktServiceTest {
     private val mockFullmaktClient = mockk<FullmaktClient>()
-    private val serviceUnderTest = FullmaktService(mockFullmaktClient)
+    private val serviceUnderTest = FullmaktService(fullmaktClient = mockFullmaktClient)
 
     @Test
     fun `hentFullmektige skal filtere bort inaktive fullmakter`() {
@@ -18,7 +19,7 @@ class FullmaktServiceTest {
 
         val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
 
-        assertEquals(emptyList<FullmektigDto>(), resultat)
+        assertThat(resultat).isEmpty()
     }
 
     @Test
@@ -28,7 +29,16 @@ class FullmaktServiceTest {
         val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
 
         assertThat(resultat.size).isEqualTo(1)
-        assertEquals(resultat.first(), FullmektigStubs.medFlereTemaer)
+        val fullmektig = FullmektigStubs.medFlereTemaer
+        assertEquals(
+            Fullmektig(
+                ident = fullmektig.fullmektigIdent,
+                gyldigFraOgMed = fullmektig.gyldigFraOgMed,
+                gyldigTilOgMed = fullmektig.gyldigTilOgMed,
+                temaer = fullmektig.temaer,
+            ),
+            resultat.first(),
+        )
     }
 
     @Test
@@ -38,7 +48,16 @@ class FullmaktServiceTest {
         val resultat = serviceUnderTest.hentFullmektige(dummyIdent)
 
         assertThat(resultat.size).isEqualTo(1)
-        assertEquals(resultat.first(), FullmektigStubs.gyldigPåUbestemtTid)
+        val fullmektig = FullmektigStubs.gyldigPåUbestemtTid
+        assertEquals(
+            Fullmektig(
+                ident = fullmektig.fullmektigIdent,
+                gyldigFraOgMed = fullmektig.gyldigFraOgMed,
+                gyldigTilOgMed = null,
+                temaer = fullmektig.temaer,
+            ),
+            resultat.first(),
+        )
     }
 
     private fun mockFullmektigeRespons(fullmakter: List<FullmektigDto>) {
