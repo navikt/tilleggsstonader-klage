@@ -128,6 +128,10 @@ class TilgangService(
         validerHarRolleForBehandling(behandlingId, BehandlerRolle.VEILEDER)
     }
 
+    fun validerHarSaksbehandlerrolleTilStønadForFagsystem(fagsystem: Fagsystem) {
+        harTilgangTilFagsystem(fagsystem, BehandlerRolle.SAKSBEHANDLER)
+    }
+
     fun validerHarVeilederrolleTilStønadForFagsystem(fagsystem: Fagsystem) {
         harTilgangTilFagsystem(fagsystem, BehandlerRolle.VEILEDER)
     }
