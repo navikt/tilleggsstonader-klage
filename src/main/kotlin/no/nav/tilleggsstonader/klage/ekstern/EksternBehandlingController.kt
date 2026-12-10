@@ -77,6 +77,8 @@ class EksternBehandlingController(
     fun opprettBehandling(
         @RequestBody opprettKlageBehandlingDto: OpprettKlagebehandlingRequest,
     ) {
+        tilgangService.validerHarSaksbehandlerrolleTilStønadForFagsystem(Fagsystem.TILLEGGSSTONADER)
+        tilgangService.validerTilgangTilPerson(opprettKlageBehandlingDto.ident, AuditLoggerEvent.CREATE)
         opprettBehandlingService.opprettBehandling(opprettKlageBehandlingDto)
     }
 
