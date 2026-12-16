@@ -16,5 +16,6 @@ fun Stønadstype.tilFagsystem(): Fagsystem =
         Stønadstype.FLYTTING_TSO,
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO,
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR,
+        Stønadstype.REISE_ARBEID,
         -> Fagsystem.TILLEGGSSTONADER
     }
