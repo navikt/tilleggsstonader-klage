@@ -8,7 +8,7 @@ val tilleggsstønaderLibsVersion = "2026.08.12-21.36.b496b5f97061"
 val tilleggsstønaderKontrakterVersion = "2026.12.16-19.23.7c22d8daf3df"
 val tokenSupportVersion = "7.0.1"
 val wiremockVersion = "3.13.2"
-val mockkVersion = "1.14.12"
+val mockkVersion = "1.14.13"
 val testcontainerVersion = "1.21.4"
 val springDocVersion = "3.2.1"
 
@@ -19,7 +19,7 @@ plugins {
     application
 
     kotlin("jvm") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
+    kotlin("plugin.spring") version "2.5.0"
 
     id("com.diffplug.spotless") version "8.12.0"
     id("io.github.ben-manes.versions") version "0.67.0"
