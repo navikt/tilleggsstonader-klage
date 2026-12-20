@@ -10,7 +10,7 @@ val tokenSupportVersion = "7.0.1"
 val wiremockVersion = "3.13.2"
 val mockkVersion = "1.14.12"
 val testcontainerVersion = "1.21.4"
-val springDocVersion = "3.2.1"
+val springDocVersion = "3.3.0"
 
 group = "no.nav.tilleggsstonader.klage"
 version = "1.0.0"
