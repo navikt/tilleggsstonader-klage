@@ -7,7 +7,7 @@ val familieProsesseringVersion = "2.20261102130905_6ecb98d"
 val tilleggsstønaderLibsVersion = "2026.08.12-21.36.b496b5f97061"
 val tilleggsstønaderKontrakterVersion = "2026.12.16-19.23.7c22d8daf3df"
 val tokenSupportVersion = "7.0.1"
-val wiremockVersion = "3.13.2"
+val wiremockVersion = "3.13.3"
 val mockkVersion = "1.14.12"
 val testcontainerVersion = "1.21.4"
 val springDocVersion = "3.3.0"
@@ -25,7 +25,7 @@ plugins {
     id("io.github.ben-manes.versions") version "0.67.0"
     id("se.patrikerdes.use-latest-versions") version "0.2.19"
 
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
